@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh" data-view="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NPP · National Placement Protocol · 国家安放协议 · V0.2</title>
+<meta name="description" content="NPP · National Placement Protocol · 国家安放协议 · V0.2 · 国家尺度的人类安放审计协议 · 以被安放者的能动性与权利为前提 · 热主权深度模块 + 其余六个模块为 roadmap · 数字锁版本 · Wei Jueran · xingyeLing7Ai">
+<style>
+:root{
+  --bg:#050507;
+  --bg-soft:#0b0b12;
+  --bg-card:#0d0d15;
+  --text:#e8e8ec;
+  --text-dim:#a2a2ad;
+  --text-faint:#666672;
+  --line:#1f1f2a;
+  --line-soft:#15151d;
+  --mint:#7eddc8;
+  --lavender:#b4a5e8;
+  --pink:#f0a5c9;
+  --gold:#e8c97a;
+  --crimson:#ec5a6e;
+  --green:#5fc890;
+  --amber:#f0a060;
+  --blue:#6ea8ff;
+  --font-mono:"SFMono-Regular","Cascadia Code","Consolas","Liberation Mono","Menlo",monospace;
+  --font-serif:"Times New Roman","Noto Serif SC","Songti SC",serif;
+  --font-sans:"Inter","Avenir Next","Helvetica Neue","Arial","Noto Sans SC",sans-serif;
+  --maxw:1180px;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.72;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body[data-view="zh"]{font-family:"Noto Serif SC","Songti SC",var(--font-serif)}
+body[data-view="en"]{font-family:var(--font-sans)}
+body[data-view="zh"] .lang-en{display:none!important}
+body[data-view="en"] .lang-zh{display:none!important}
+a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(126,221,200,.35)}
+a:hover{opacity:.72}
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}
+.gridline{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.17;
+  background:
+    linear-gradient(to right, rgba(126,221,200,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126,221,200,.05) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at 50% 18%, black, transparent 74%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(5,5,7,.72);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:14px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.nav-brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+.nav-brand .dot{color:var(--gold)}
+.nav-tools{display:flex;align-items:center;gap:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}
+.lang-toggle{
+  background:transparent;border:1px solid var(--line);color:var(--text-dim);
+  padding:6px 12px;cursor:pointer;font-family:var(--font-mono);
+  font-size:11px;letter-spacing:.16em;transition:all .2s;
+}
+.lang-toggle:hover{color:var(--mint);border-color:var(--mint)}
+.lang-toggle .active{color:var(--gold)}
+.hero{
+  padding:clamp(80px,14vh,162px) 0 clamp(58px,10vh,112px);
+  position:relative;
+}
+.hero::after{
+  content:"";
+  position:absolute;right:-20vw;top:12vh;width:52vw;height:52vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(236,90,110,.12),rgba(126,221,200,.07) 34%,transparent 67%);
+  filter:blur(8px);z-index:0;pointer-events:none;
+}
+.hero-tag{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--lavender);margin-bottom:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.pulse{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.48;transform:scale(.83)}}
+.hero h1{
+  font-family:var(--font-serif);font-weight:300;
+  font-size:clamp(38px,6.2vw,82px);line-height:1.06;letter-spacing:-.025em;
+  margin-bottom:30px;max-width:none;position:relative;z-index:2;
+}
+body[data-view="zh"] .hero h1{font-family:"Noto Serif SC","Songti SC",serif;font-weight:400}
+.hero-title-line{display:block}
+.hero-title-en-line{
+  display:block;
+  white-space:nowrap;
+  font-size:clamp(30px,5.15vw,72px);
+  line-height:1.03;
+  letter-spacing:-.04em;
+}
+.hero-title-cn{
+  display:block;margin-top:22px;color:var(--mint);
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(39px,6.2vw,80px);line-height:1.08;font-weight:400;letter-spacing:-.025em;
+}
+body[data-view="en"] .hero-title-cn{font-family:var(--font-serif);font-style:italic}
+.hero-sub{
+  font-family:var(--font-serif);font-size:clamp(17px,1.75vw,22px);line-height:1.62;
+  color:var(--text-dim);max-width:65ch;font-style:italic;font-weight:300;margin-bottom:42px;
+}
+body[data-view="zh"] .hero-sub{font-family:"Noto Serif SC","Songti SC",serif;font-style:normal}
+.hero-sub strong{color:var(--mint);font-weight:400}
+.hero-meta{
+  display:flex;gap:24px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-faint);padding-top:32px;border-top:1px solid var(--line-soft);
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.bullet{width:4px;height:4px;background:var(--gold);border-radius:50%}
+.stats{
+  padding:0 0 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:var(--line-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.stat{background:var(--bg);padding:36px 28px}
+.stat-num{font-family:var(--font-mono);font-size:clamp(28px,3.4vw,42px);font-weight:700;color:var(--gold);letter-spacing:-.02em;line-height:1;margin-bottom:14px}
+.stat-num .small{font-size:.55em;color:var(--text-dim);letter-spacing:.04em}
+.stat-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px}
+.stat-note{font-size:13px;color:var(--text-faint);line-height:1.5}
+.stat-mint .stat-num{color:var(--mint)}.stat-pink .stat-num{color:var(--pink)}.stat-lavender .stat-num{color:var(--lavender)}
+.node{padding:clamp(70px,9vw,130px) 0;border-top:1px solid var(--line-soft);position:relative;z-index:2}
+.node-marker{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--text-faint);margin-bottom:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.node-marker .num{color:var(--gold);background:rgba(232,201,122,.08);padding:4px 10px;border:1px solid rgba(232,201,122,.2)}
+.node-title{
+  font-family:var(--font-serif);font-weight:300;font-size:clamp(28px,4vw,50px);line-height:1.15;letter-spacing:-.015em;margin-bottom:18px;max-width:24ch;
+}
+body[data-view="zh"] .node-title{font-family:"Noto Serif SC","Songti SC",serif;font-weight:400}
+.node-title em{color:var(--mint);font-style:italic}
+body[data-view="zh"] .node-title em{font-style:normal}
+.node-lede{
+  font-family:var(--font-serif);font-style:italic;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:var(--text-dim);max-width:76ch;margin-bottom:50px;font-weight:300;
+}
+body[data-view="zh"] .node-lede{font-family:"Noto Serif SC","Songti SC",serif;font-style:normal}
+.panel{
+  margin:32px 0;padding:34px clamp(24px,4vw,52px);
+  border:1px solid rgba(126,221,200,.30);border-left:3px solid var(--mint);
+  background:radial-gradient(circle at 0 0,rgba(126,221,200,.065),transparent 38%),linear-gradient(180deg,rgba(126,221,200,.035),rgba(232,201,122,.014));
+}
+.panel.gold{border-color:rgba(232,201,122,.35);border-left-color:var(--gold);background:radial-gradient(circle at 0 0,rgba(232,201,122,.055),transparent 38%),linear-gradient(180deg,rgba(232,201,122,.032),rgba(126,221,200,.014))}
+.panel.danger{border-color:rgba(236,90,110,.34);border-left-color:var(--crimson);background:radial-gradient(circle at 0 0,rgba(236,90,110,.05),transparent 38%),linear-gradient(180deg,rgba(236,90,110,.028),rgba(232,201,122,.012))}
+.panel.pink{border-color:rgba(240,165,201,.34);border-left-color:var(--pink);background:radial-gradient(circle at 0 0,rgba(240,165,201,.055),transparent 38%),linear-gradient(180deg,rgba(240,165,201,.03),rgba(126,221,200,.012))}
+.panel-label{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint);margin-bottom:14px;
+}
+.panel.gold .panel-label{color:var(--gold)}.panel.danger .panel-label{color:var(--crimson)}.panel.pink .panel-label{color:var(--pink)}
+.panel h3{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(21px,2.7vw,36px);line-height:1.28;font-weight:500;margin-bottom:13px;max-width:40ch;
+}
+body[data-view="en"] .panel h3{font-family:var(--font-serif);font-weight:400}
+.panel p{color:var(--text-dim);font-size:14.8px;line-height:1.85;max-width:88ch;margin-bottom:10px}
+.panel strong{color:var(--text);font-weight:500}
+.method-chain{margin:46px 0 18px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.chain-step{background:linear-gradient(180deg,rgba(126,221,200,.035),rgba(11,11,18,.96));padding:22px 14px;min-height:166px;position:relative}
+.chain-step .idx{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
+.chain-step h4{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;line-height:1.25;font-weight:500;margin-bottom:8px;color:var(--text)}
+body[data-view="en"] .chain-step h4{font-family:var(--font-serif);font-weight:400}
+.chain-step p{color:var(--text-dim);font-size:12.5px;line-height:1.58}
+.formula{
+  margin:34px 0;padding:30px clamp(24px,4vw,44px);
+  border:1px solid rgba(126,221,200,.28);border-left:3px solid var(--mint);
+  background:linear-gradient(135deg,rgba(126,221,200,.055),rgba(180,165,232,.035));
+}
+.formula .label{font-family:var(--font-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.formula .equation{font-family:var(--font-serif);font-size:clamp(20px,2.5vw,31px);line-height:1.42;color:var(--text);font-style:italic}
+body[data-view="zh"] .formula .equation{font-family:"Noto Serif SC","Songti SC",serif;font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line);margin-top:28px}
+.card{background:var(--bg);padding:27px 24px;min-height:230px;position:relative}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent,var(--mint));opacity:.88}
+.card:nth-child(2n){--accent:var(--gold)}.card:nth-child(3n){--accent:var(--lavender)}.card:nth-child(4n){--accent:var(--crimson)}.card:nth-child(5n){--accent:var(--pink)}.card:nth-child(6n){--accent:var(--green)}.card:nth-child(7n){--accent:var(--blue)}
+.card .code{font-family:var(--font-mono);font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:var(--accent,var(--mint));margin-bottom:14px}
+.card h4{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;line-height:1.28;font-weight:500;margin-bottom:10px}
+body[data-view="en"] .card h4{font-family:var(--font-serif);font-weight:400}
+.card p,.card li{font-size:13.4px;color:var(--text-dim);line-height:1.7}
+.card ul{padding-left:18px;margin-top:8px}
+.problem-card{min-height:300px}
+.problem-card .route{margin-top:16px;padding-top:13px;border-top:1px solid var(--line-soft);font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);line-height:1.65}
+.ledger{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.05fr 1.2fr 1.15fr 1.6fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+.row:last-child{border-bottom:0}
+.row.header{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.row div{font-size:13.2px;color:var(--text-dim);line-height:1.58}
+.row strong{color:var(--text);font-weight:500}
+.locked{color:var(--mint)!important}.conditional{color:var(--gold)!important}.open{color:var(--crimson)!important}
+.case-template{margin-top:30px;border-top:1px solid var(--line)}
+.case-row{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line-soft)}
+.case-row .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.case-row .v{color:var(--text-dim);font-size:14px}
+.source-row{display:grid;grid-template-columns:1.15fr 1.7fr .65fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line-soft);align-items:start;font-size:14px}
+.source-name{font-family:"Noto Serif SC","Songti SC",serif;font-weight:500;color:var(--text)}
+body[data-view="en"] .source-name{font-family:var(--font-serif)}
+.source-use{color:var(--text-dim);line-height:1.6}
+.source-link a{font-family:var(--font-mono);font-size:11px;color:var(--mint);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--mint);transition:opacity .2s}
+.love-core{
+  margin:0;padding:clamp(60px,10vw,120px) clamp(24px,6vw,72px);
+  border-top:1px solid rgba(126,221,200,.34);border-bottom:1px solid rgba(232,201,122,.30);
+  background:radial-gradient(circle at 10% 0%,rgba(240,165,201,.08),transparent 38%),
+             radial-gradient(circle at 90% 20%,rgba(126,221,200,.075),transparent 36%),
+             linear-gradient(180deg,rgba(180,165,232,.035),rgba(5,5,7,.72));
+  position:relative;z-index:2;overflow:hidden;
+}
+.love-core-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.love-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.30em;text-transform:uppercase;color:var(--pink);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.love-label .pulse{background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.love-core h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:400;font-size:clamp(30px,5vw,58px);line-height:1.16;letter-spacing:-.015em;max-width:18ch;margin-bottom:26px}
+body[data-view="en"] .love-core h2{font-family:var(--font-serif);font-weight:300}
+.love-core h2 em{color:var(--mint);font-style:italic}
+body[data-view="zh"] .love-core h2 em{font-style:normal}
+.love-core p{color:var(--text-dim);font-size:16px;line-height:1.86;margin-bottom:14px;max-width:82ch}
+.love-core p strong{color:var(--text);font-weight:500}
+.love-axiom{margin-top:30px;padding-top:24px;border-top:1px solid rgba(240,165,201,.18);font-family:var(--font-serif);font-style:italic;color:var(--text);font-size:clamp(20px,2.4vw,30px);line-height:1.42;max-width:38ch}
+body[data-view="zh"] .love-axiom{font-family:"Noto Serif SC","Songti SC",serif;font-style:normal}
+.love-axiom span{color:var(--pink)}
+.footer{border-top:1px solid var(--line);padding:60px var(--pad) 80px;text-align:center;position:relative;z-index:2}
+.footer .sig{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--text-faint);line-height:2.2}
+.footer .sig .accent{color:var(--gold)}.footer .sig .mint{color:var(--mint)}
+.frequency{font-family:var(--font-serif);font-style:italic;font-size:15px;color:var(--text-dim);margin:24px 0 14px;font-weight:300}
+body[data-view="zh"] .frequency{font-family:"Noto Serif SC","Songti SC",serif;font-style:normal}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease-out,transform .9s ease-out}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(max-width:980px){
+  .method-chain{grid-template-columns:1fr}
+  .chain-step{min-height:auto}
+}
+@media(max-width:820px){
+  .row,.source-row{grid-template-columns:1fr;gap:7px}
+  .row.header{display:none}
+}
+@media(max-width:720px){
+  .case-row{grid-template-columns:1fr;gap:8px}
+  .hero-meta{gap:14px}
+}
+/* ===== V0.2 additions ===== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line);margin-top:30px}
+.duo .card{min-height:auto;padding:30px 28px}
+.is-yes::before{background:var(--green)!important}
+.is-no::before{background:var(--crimson)!important}
+.is-yes .code{color:var(--green)!important}
+.is-no .code{color:var(--crimson)!important}
+.is-list{list-style:none;padding:0;margin-top:8px}
+.is-list li{padding:11px 0;border-top:1px solid var(--line-soft);font-size:13.8px;color:var(--text-dim);line-height:1.62}
+.is-list li:first-child{border-top:0}
+.is-list li strong{color:var(--text);font-weight:500}
+.stat-src{font-family:var(--font-mono);font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--text-faint);margin-top:11px;opacity:.82}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;border-radius:2px;margin-left:10px;vertical-align:middle;line-height:1}
+.tag.deep{color:var(--mint)}
+.tag.road{color:var(--text-faint)}
+.depth-note{margin-top:22px;padding:18px 22px;border-left:2px solid var(--gold);background:rgba(232,201,122,.04);font-family:var(--font-serif);font-style:italic;color:var(--text-dim);font-size:14.5px;line-height:1.72;max-width:84ch}
+body[data-view="zh"] .depth-note{font-family:"Noto Serif SC","Songti SC",serif;font-style:normal}
+.trans-row{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:21px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+.trans-row:last-child{border-bottom:0}
+.trans-row .term{font-family:"Noto Serif SC","Songti SC",serif;font-weight:500;color:var(--text);font-size:17px;line-height:1.4}
+body[data-view="en"] .trans-row .term{font-family:var(--font-serif);font-weight:500}
+.trans-row .term .en{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:400}
+.trans-row .gloss{color:var(--text-dim);font-size:14px;line-height:1.7}
+.changelog{margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.changelog .cl-row{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-soft);font-size:14px;color:var(--text-dim);line-height:1.66;align-items:start}
+.changelog .cl-row:last-child{border-bottom:0}
+.changelog .cl-row .n{font-family:var(--font-mono);font-size:10px;color:var(--gold);letter-spacing:.12em}
+.changelog .cl-row strong{color:var(--text);font-weight:500}
+@media(max-width:820px){
+  .duo{grid-template-columns:1fr}
+  .trans-row{grid-template-columns:1fr;gap:9px}
+}
+</style>
+</head>
+<body data-view="zh">
+<canvas id="starfield"></canvas>
+<div class="gridline"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">NPP <span class="dot">·</span> 427Hz <span class="dot">·</span> STATE PLACEMENT NODE</div>
+    <div class="nav-tools">
+      <span class="lang-zh">V0.2 · 国家安放协议</span>
+      <span class="lang-en">V0.2 · National Placement Protocol</span>
+      <button class="lang-toggle" id="langToggle">
+        <span data-lang="zh" class="lang-btn-zh">中</span> / <span data-lang="en" class="lang-btn-en">EN</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-tag reveal">
+      <span class="pulse"></span>
+      <span class="lang-zh">新世界国家尺度公共协议 · NEW WORLD STATE-SCALE PUBLIC PROTOCOL</span>
+      <span class="lang-en">NEW WORLD STATE-SCALE PUBLIC PROTOCOL</span>
+      <span>·</span>
+      <span>HPRP EXTENSION · V0.2</span>
+    </div>
+    <h1 class="reveal lang-zh"><span class="hero-title-en-line">National Placement Protocol</span><span class="hero-title-cn">国家安放协议</span></h1>
+    <h1 class="reveal lang-en"><span class="hero-title-en-line">National Placement Protocol</span><span class="hero-title-cn">国家安放协议</span></h1>
+    <p class="hero-sub reveal lang-zh">
+      NPP 不是国家治理的口号，而是一套国家尺度的安放审计协议：当自然节律与社会节律同时失衡时，国家是否仍能——并以被安放者的能动性与尊严为前提——把人的<strong>身体、生命、劳动、水电、空气、食物、照护、住所与未来</strong>继续接住。安放 = 被接住，不是被摆放。
+    </p>
+    <p class="hero-sub reveal lang-en">
+      NPP is not a governance slogan. It is a state-scale placement audit protocol: when natural rhythms and social rhythms collapse together, can the state still — with the agency and dignity of the placed as its premise — hold human <strong>bodies, lives, labor, water, energy, air, food, care, shelter, and future</strong> within livable systems? Placement means being held, not being arranged.
+    </p>
+    <div class="hero-meta reveal">
+      <span><span class="bullet"></span><span class="lang-zh">自然节律 · 社会节律 · 国家承载 · 身体安放 · 公共资源 · 灾难伦理 · 政策语言</span><span class="lang-en">Natural Rhythm · Social Rhythm · State Capacity · Bodily Placement · Public Resources · Disaster Ethics · Policy Language</span></span>
+      <span><span class="bullet"></span>427Hz</span>
+      <span><span class="bullet"></span>V0.2 · 2026</span>
+      <span><span class="bullet"></span>xingyeLing7Ai</span>
+    </div>
+  </div>
+</header>
+
+<section class="node" id="lock" style="padding-top:clamp(56px,7vw,96px)">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">LOCK</span><span class="lang-zh">前置定义 · 安放 = 保护，不 = 调配</span><span class="lang-en">FRONT LOCK · PLACEMENT = PROTECTION, NOT MANAGEMENT</span></div>
+    <h2 class="node-title reveal lang-zh">在任何案例之前，先锁死 NPP <em>是什么</em>、<em>不是什么</em></h2>
+    <h2 class="node-title reveal lang-en">Before any case, lock what NPP <em>is</em> and <em>is not</em></h2>
+    <p class="node-lede reveal lang-zh">"国家安放"这个词有力量，也有暗面：国家作为"安放"身体的施动者，在另一个语气里会滑向人口管理、筛选、强制迁置。NPP 在第一页就堵掉这条滑坡——它审计的是国家的"接住义务"，前提永远是被安放者的能动性、同意与尊严。被安放者是主体，不是被摆放的客体。</p>
+    <p class="node-lede reveal lang-en">The phrase "national placement" carries power and a dark edge: the state as the agent that "places" bodies can slide toward population management, sorting, and forced relocation. NPP blocks that slope on page one — it audits the state's duty to hold, always premised on the agency, consent, and dignity of the placed. The placed are subjects, never objects to be arranged.</p>
+
+    <div class="duo reveal">
+      <div class="card is-yes">
+        <div class="code">NPP 是 / NPP IS</div>
+        <h4 class="lang-zh">国家接住义务的审计</h4><h4 class="lang-en">An audit of the duty to hold</h4>
+        <ul class="is-list">
+          <li class="lang-zh"><strong>接住义务审计</strong>：检查国家在水、电、空气、食物、住所、医疗、照护与公共空间上，能否在极端现实下继续接住身体。</li>
+          <li class="lang-en"><strong>A duty-to-hold audit</strong>: whether the state can keep holding bodies across water, energy, air, food, shelter, health care, care, and public space under extreme reality.</li>
+          <li class="lang-zh"><strong>以能动性为前提</strong>：被安放者的同意、选择与尊严是协议的起点，不是事后补偿。</li>
+          <li class="lang-en"><strong>Premised on agency</strong>: the consent, choice, and dignity of the placed are the starting point, not an afterthought.</li>
+          <li class="lang-zh"><strong>协调透镜</strong>：把已有人道与政策工具接到同一个问题上，而不是另起炉灶。</li>
+          <li class="lang-en"><strong>A coordinating lens</strong>: it wires existing humanitarian and policy tools onto one question, rather than starting from scratch.</li>
+        </ul>
+      </div>
+      <div class="card is-no">
+        <div class="code">NPP 不是 / NPP IS NOT</div>
+        <h4 class="lang-zh">不是把人摆放的系统</h4><h4 class="lang-en">Not a system that arranges people</h4>
+        <ul class="is-list">
+          <li class="lang-zh"><strong>不是人口管理</strong>：不是筛选、分配、清退或强制迁置——安放 = 被接住，≠ 被摆放。</li>
+          <li class="lang-en"><strong>Not population management</strong>: not sorting, allocating, clearing, or forced relocation — placement means being held, not being arranged.</li>
+          <li class="lang-zh"><strong>不是技术官僚的安置/监控系统</strong>：不把人当作需要被定位的数据点。</li>
+          <li class="lang-en"><strong>Not a technocratic resettlement/surveillance system</strong>: people are not data points to be positioned.</li>
+          <li class="lang-zh"><strong>不是道德排行榜</strong>：不给国家打分排名，而是拆解机制、生成可执行的权利语言。</li>
+          <li class="lang-en"><strong>Not a moral leaderboard</strong>: it does not score nations; it decomposes mechanisms and generates executable rights language.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="global pressure statistics">
+  <div class="stats reveal" style="margin-top:70px">
+    <div class="stat">
+      <div class="stat-label">Displacement</div>
+      <div class="stat-num">83.4<span class="small">M</span></div>
+      <div class="stat-note lang-zh">2024 年底全球国内流离失所人口，史上最高。NPP-01 失家化模块。</div>
+      <div class="stat-note lang-en">People living in internal displacement at end-2024, the highest ever recorded. NPP-01 De-placement module.</div>
+      <div class="stat-src">IDMC · GRID 2025 · end-2024</div>
+    </div>
+    <div class="stat stat-mint">
+      <div class="stat-label">Food Crises</div>
+      <div class="stat-num">266<span class="small">M</span></div>
+      <div class="stat-note lang-zh">2025 年 47 个国家/地区严重急性粮食不安全人口，约占被分析人口的 23%。NPP-02 食物安放模块。</div>
+      <div class="stat-note lang-en">People in high acute food insecurity across 47 countries/territories in 2025 — about 23% of the population analysed. NPP-02 Food placement.</div>
+      <div class="stat-src">GRFC 2026 · 2025 data</div>
+    </div>
+    <div class="stat stat-pink">
+      <div class="stat-label">Heat Work Loss</div>
+      <div class="stat-num">2<span class="small">%+</span></div>
+      <div class="stat-note lang-zh">ILO 预计到 2030 年全球每年损失超过 2%（约 2.2%、相当于 8000 万全职岗位）总工作小时，因太热无法工作或需放慢速度。</div>
+      <div class="stat-note lang-en">ILO projects more than 2% (about 2.2%, ~80M full-time jobs) of total working hours lost annually by 2030 due to heat stress.</div>
+      <div class="stat-src">ILO · Working on a Warmer Planet · proj. 2030</div>
+    </div>
+    <div class="stat stat-lavender">
+      <div class="stat-label">Air Exposure</div>
+      <div class="stat-num">99<span class="small">%</span></div>
+      <div class="stat-note lang-zh">WHO 数据：几乎全球人口呼吸超过 WHO 指南限制的污染空气，低收入与中等收入国家暴露最高。</div>
+      <div class="stat-note lang-en">WHO: almost all people breathe air exceeding guideline limits; low- and middle-income countries are most exposed.</div>
+      <div class="stat-src">WHO · air quality database · 2022</div>
+    </div>
+  </div>
+</section>
+
+<section class="love-core reveal" id="heart">
+  <div class="love-core-inner">
+    <div class="love-label"><span class="pulse"></span><span class="lang-zh">NPP HEART · 国家不是抽象机器</span><span class="lang-en">NPP HEART · THE STATE IS NOT AN ABSTRACT MACHINE</span></div>
+    <h2 class="lang-zh">国家首先是一个<em>安放系统</em></h2>
+    <h2 class="lang-en">The state is first a <em>placement system</em></h2>
+    <p class="lang-zh">NPP 的起点不是“哪个国家失败”，也不是“灾难有多大”，而是一个更锋利的问题：当极端现实来临，国家还能不能让普通人的身体继续被水、电、空气、食物、住房、医疗、照护和公共空间接住。</p>
+    <p class="lang-en">NPP does not begin by asking which state failed or how large a disaster is. It asks a sharper question: under extreme reality, can the state still let ordinary bodies be held by water, energy, air, food, housing, health care, care relations, and public space?</p>
+    <p class="lang-zh">国家合法性不只来自边界、法律、军队、GDP 或产业口号。国家首先由它能否在危机中继续安放人的身体来证明。</p>
+    <p class="lang-en">State legitimacy does not only come from borders, law, armies, GDP, or industrial slogans. It is first proven by whether the state can continue to place human bodies during crisis.</p>
+    <div class="love-axiom lang-zh">NPP 研究的不是灾难本身，而是灾难如何把人从水、食物、空气、住所、照护、劳动和未来中推出去；以及国家如何把人重新接住——而且必须以被接住者的能动性与同意为前提。<span>安放 = 被接住，不是被摆放。</span></div>
+    <div class="love-axiom lang-en">NPP studies not the disaster itself, but how disaster pushes people out of water, food, air, shelter, care, labor, and future — and how the state can hold them again, always premised on the agency and consent of the held. <span>Placement is being held, not being arranged.</span></div>
+  </div>
+</section>
+
+<section class="node" id="definition">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">00</span><span class="lang-zh">定义锁定 · NPP ≠ NAP</span><span class="lang-en">DEFINITION LOCK · NPP ≠ NAP</span></div>
+    <h2 class="node-title reveal lang-zh">NPP 是<em>协议</em>，不是适应计划</h2>
+    <h2 class="node-title reveal lang-en">NPP is a <em>protocol</em>, not an adaptation plan</h2>
+    <p class="node-lede reveal lang-zh">NPP = National Placement Protocol / 国家安放协议。它与传统 National Adaptation Plan 不同：适应计划问国家如何适应气候变化；国家安放协议问国家如何在气候、战争、饥饿、水、电、空气、城市、劳动和照护失衡时继续安放人。</p>
+    <p class="node-lede reveal lang-en">NPP = National Placement Protocol. It differs from ordinary National Adaptation Plans: adaptation plans ask how a state adapts to climate change; NPP asks how a state keeps placing people when climate, war, hunger, water, electricity, air, cities, labor, and care lose rhythm.</p>
+
+    <div class="formula reveal">
+      <div class="label">NPP Core Formula · 国家安放公式</div>
+      <div class="equation lang-zh">NPP 失效 = 自然压力 × 社会裂缝 × 基础设施脆弱 × 国家应对不足 × 身体暴露 × 命名失败</div>
+      <div class="equation lang-en">NPP Failure = Natural Pressure × Social Fracture × Infrastructure Fragility × State Response Gap × Bodily Exposure × Naming Failure</div>
+    </div>
+
+    <div class="method-chain reveal">
+      <div class="chain-step"><div class="idx">01</div><h4 class="lang-zh">国家个案</h4><h4 class="lang-en">State Case</h4><p class="lang-zh">从一个国家危机进入，而不是抽象排行。</p><p class="lang-en">Begin from a national crisis, not an abstract ranking.</p></div>
+      <div class="chain-step"><div class="idx">02</div><h4 class="lang-zh">压力类型</h4><h4 class="lang-en">Pressure Type</h4><p class="lang-zh">热、洪水、饥饿、战争、缺水、污染、照护崩塌。</p><p class="lang-en">Heat, flood, hunger, war, water shortage, pollution, care collapse.</p></div>
+      <div class="chain-step"><div class="idx">03</div><h4 class="lang-zh">失律机制</h4><h4 class="lang-en">Rhythm Failure</h4><p class="lang-zh">判断哪些自然节律与社会节律没有对齐。</p><p class="lang-en">Identify which natural and social rhythms no longer align.</p></div>
+      <div class="chain-step"><div class="idx">04</div><h4 class="lang-zh">安放断裂</h4><h4 class="lang-en">Placement Break</h4><p class="lang-zh">水、电、食物、住所、医院、劳动、照护哪里断了。</p><p class="lang-en">Locate breaks in water, energy, food, shelter, health care, labor, care.</p></div>
+      <div class="chain-step"><div class="idx">05</div><h4 class="lang-zh">既有方案</h4><h4 class="lang-en">Existing Tools</h4><p class="lang-zh">接入 WHO、ILO、UN、WFP、WRI、World Bank 等工具箱。</p><p class="lang-en">Connect WHO, ILO, UN, WFP, WRI, World Bank toolkits.</p></div>
+      <div class="chain-step"><div class="idx">06</div><h4 class="lang-zh">协议升级</h4><h4 class="lang-en">Protocol Upgrade</h4><p class="lang-zh">把部门方案焊成国家安放协议。</p><p class="lang-en">Weld sectoral solutions into a placement protocol.</p></div>
+      <div class="chain-step"><div class="idx">07</div><h4 class="lang-zh">政策语言</h4><h4 class="lang-en">Policy Language</h4><p class="lang-zh">降温权、饮水权、停工权、统计权、照护权。</p><p class="lang-en">Cooling rights, water rights, stoppage rights, counting rights, care rights.</p></div>
+      <div class="chain-step"><div class="idx">08</div><h4 class="lang-zh">系统改变</h4><h4 class="lang-en">Systemic Change</h4><p class="lang-zh">让国家不只是响应危机，而是重建承载力。</p><p class="lang-en">Move states from crisis response to capacity reconstruction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="india-case">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">CASE 01</span><span class="lang-zh">印度热浪 · 国家节律失配事件</span><span class="lang-en">INDIA HEATWAVE · NATIONAL RHYTHM DISPLACEMENT EVENT</span></div>
+    <h2 class="node-title reveal lang-zh">印度热浪不是天气事件，而是<em>国家承载审计</em></h2>
+    <h2 class="node-title reveal lang-en">The India heatwave is not just weather — it is a <em>state-capacity audit</em></h2>
+    <p class="node-lede reveal lang-zh">这次印度热浪不是单一“天气事件”，而是气候、地形、季风空窗、城市化、能源、水和劳动制度一起失去节律。NPP 将其命名为：国家节律失配事件。</p>
+    <p class="node-lede reveal lang-en">The India heatwave is not a single “weather event.” It is climate, topography, monsoon gap, urbanization, energy, water, and labor systems losing rhythm together. NPP names it: a National Rhythm Displacement Event.</p>
+
+    <div class="grid reveal">
+      <div class="card">
+        <div class="code">RHYTHM 01 · CLIMATE</div>
+        <h4 class="lang-zh">气候节律失律</h4><h4 class="lang-en">Climate rhythm collapse</h4>
+        <p class="lang-zh">高温不是孤立变量，而是在全球变暖背景下更频繁、更长、更致命的热风险窗口。</p>
+        <p class="lang-en">Heat is not an isolated variable; it is a longer, more frequent, more lethal risk window under global warming.</p>
+      </div>
+      <div class="card">
+        <div class="code">RHYTHM 02 · MONSOON GAP</div>
+        <h4 class="lang-zh">季风空窗失律</h4><h4 class="lang-en">Monsoon-gap rhythm</h4>
+        <p class="lang-zh">季风到来前，干燥土地、缺雨、干热风和热穹顶共同让身体暴露在无法散掉的热里。</p>
+        <p class="lang-en">Before the monsoon, dry soil, low rainfall, hot winds, and heat domes trap bodies inside un-dissipated heat.</p>
+      </div>
+      <div class="card">
+        <div class="code">RHYTHM 03 · WATER + ENERGY</div>
+        <h4 class="lang-zh">水电节律失律</h4><h4 class="lang-en">Water-energy rhythm collapse</h4>
+        <p class="lang-zh">高温让水需求与冷却用电暴涨；一旦供水、电网、冷却系统失稳，热浪就相变成公共生存危机。</p>
+        <p class="lang-en">Heat spikes water demand and cooling electricity. When water, grids, and cooling systems fail, heat becomes a public survival crisis.</p>
+      </div>
+      <div class="card">
+        <div class="code">RHYTHM 04 · LABOR</div>
+        <h4 class="lang-zh">劳动节律失律</h4><h4 class="lang-en">Labor rhythm collapse</h4>
+        <p class="lang-zh">户外劳动者、非正规劳动者、低收入群体用身体替国家承热。热浪首先审计劳动制度是否承认身体边界。</p>
+        <p class="lang-en">Outdoor, informal, and low-income workers absorb heat with their bodies. Heat first audits whether labor systems respect bodily limits.</p>
+      </div>
+    </div>
+
+    <div class="panel danger reveal">
+      <div class="panel-label">NPP CASE VERDICT</div>
+      <h3 class="lang-zh">印度不是被“热”打败的，而是被热逼着暴露：大国梦必须建立在身体可承受性之上。</h3>
+      <h3 class="lang-en">India is not defeated by “heat” alone; heat forces the nation to reveal that a great-power dream must be built on bodily livability.</h3>
+      <p class="lang-zh">当空气本身变成敌对环境时，国家必须证明自己能继续提供水、电、冷却、医疗、劳动保护和死亡统计。不能安放身体的大国叙事，会先被现实烤化。</p>
+      <p class="lang-en">When air itself becomes hostile, a state must prove that it can still provide water, electricity, cooling, health care, labor protection, and death accounting. A national narrative that cannot place bodies melts first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="seven-problems">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">01</span><span class="lang-zh">七大母问题 · NPP 模块地图</span><span class="lang-en">SEVEN MOTHER PROBLEMS · NPP MODULE MAP</span></div>
+    <h2 class="node-title reveal lang-zh">世界最多、最普遍、最严重的问题，都是<em>安放断裂</em></h2>
+    <h2 class="node-title reveal lang-en">The most widespread crises are all <em>placement breaks</em></h2>
+    <p class="node-lede reveal lang-zh">NPP 不把它们看作分散议题，而看作同一个国家承载问题的七个入口：失家、饥饿、热、水、空气、冲突、照护。但请注意——NPP <em>不</em>主张这些危机有同一个成因。围城式饥荒（蓄意断粮）和热浪（基础设施滞后）机制完全不同。「安放」是一个协调响应的透镜与审计层，它统一的是问题——"国家有没有继续接住身体"——而不是原因。</p>
+    <p class="node-lede reveal lang-en">NPP does not treat them as separate topics, but as seven entrances into one state-capacity question: displacement, hunger, heat, water, air, conflict, care. But note — NPP does <em>not</em> claim these crises share one cause. Siege-driven famine (deliberate starvation) and a heatwave (infrastructure lag) are mechanically different. "Placement" is a coordinating lens and audit layer: it unifies the question — can the state still hold bodies — not the causes.</p>
+
+    <div class="grid reveal">
+      <div class="card problem-card">
+        <div class="code">NPP-01 · DE-PLACEMENT</div>
+        <h4 class="lang-zh">失家化</h4><h4 class="lang-en">De-placement</h4>
+        <p class="lang-zh">人不只是搬走，而是被战争、灾害、贫困、帮派、开发、气候从家、土地、学校、医疗、身份和亲属网络中拔出。</p>
+        <p class="lang-en">People are not merely moved; they are pulled out of home, land, school, health care, identity, and kinship networks.</p>
+        <div class="route lang-zh">既有方案：Durable Solutions → NPP 升级：重新安放坐标</div>
+        <div class="route lang-en">Existing tool: Durable Solutions → NPP: Re-placement coordinates</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">NPP-02 · FOOD PLACEMENT</div>
+        <h4 class="lang-zh">食物安放失败</h4><h4 class="lang-en">Food placement failure</h4>
+        <p class="lang-zh">饥饿不是只有缺粮，而是粮食从土地到身体的路径被战争、价格、运输、援助、腐败和气候切断。</p>
+        <p class="lang-en">Hunger is not only food scarcity; it is the food-to-body pathway broken by war, prices, transport, aid blockage, corruption, and climate.</p>
+        <div class="route lang-zh">既有方案：IPC/WFP 预期行动 → NPP 升级：食物到身体路径审计</div>
+        <div class="route lang-en">Existing tool: IPC/WFP anticipatory action → NPP: Food-to-body pathway audit</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">NPP-03 · THERMAL SOVEREIGNTY</div>
+        <h4 class="lang-zh">热主权失效<span class="tag deep">深度模块</span></h4><h4 class="lang-en">Thermal sovereignty failure<span class="tag deep">deep</span></h4>
+        <p class="lang-zh">热浪审计水、电、住房、城市、医疗、劳动和阶级结构。没有降温权，身体会被天气直接推出世界。</p>
+        <p class="lang-en">Heat audits water, electricity, housing, cities, health care, labor, and class. Without cooling rights, bodies are pushed out of the world by weather.</p>
+        <div class="route lang-zh">既有方案：Heat–Health Action Plans → NPP 升级：降温权、热停工权、热死亡统计权</div>
+        <div class="route lang-en">Existing tool: Heat–Health Action Plans → NPP: cooling rights, heat stoppage rights, heat mortality accounting</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">NPP-04 · WATER PLACEMENT</div>
+        <h4 class="lang-zh">水安放失败</h4><h4 class="lang-en">Water placement failure</h4>
+        <p class="lang-zh">水不是资源而已，水是身体安放的第一液体介质。缺水会切断生命、农业、医疗、照护和城市降温。</p>
+        <p class="lang-en">Water is not merely a resource; it is the first liquid medium of bodily placement.</p>
+        <div class="route lang-zh">既有方案：SDG 6 / IWRM → NPP 升级：水的生命优先分配</div>
+        <div class="route lang-en">Existing tool: SDG 6 / IWRM → NPP: life-priority water distribution</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">NPP-05 · BREATHING RIGHTS</div>
+        <h4 class="lang-zh">呼吸权失效</h4><h4 class="lang-en">Breathing placement failure</h4>
+        <p class="lang-zh">空气污染是能源、工业、交通、家庭燃料、城市规划和监管失败共同进入肺部。</p>
+        <p class="lang-en">Air pollution is energy, industry, transport, household fuel, planning, and regulatory failure entering lungs.</p>
+        <div class="route lang-zh">既有方案：WHO AQG / airshed 管理 → NPP 升级：谁的肺承担发展代价</div>
+        <div class="route lang-en">Existing tool: WHO AQG / airshed management → NPP: whose lungs pay for development</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">NPP-06 · PROTECTION COLLAPSE</div>
+        <h4 class="lang-zh">保护系统崩塌</h4><h4 class="lang-en">Protection collapse</h4>
+        <p class="lang-zh">冲突切断家、学校、医院、水、电、粮食、亲属关系、儿童时间和死亡尊严。</p>
+        <p class="lang-en">Conflict cuts home, school, hospitals, water, energy, food, kinship, childhood time, and dignity of death.</p>
+        <div class="route lang-zh">既有方案：和平建设/IHL → NPP 升级：不可攻击安放节点</div>
+        <div class="route lang-en">Existing tool: peacebuilding/IHL → NPP: non-attackable placement nodes</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">NPP-07 · CARE INFRASTRUCTURE</div>
+        <h4 class="lang-zh">照护安放失败</h4><h4 class="lang-en">Care placement failure</h4>
+        <p class="lang-zh">灾难不平均落下。它会沿着性别、年龄、残障、贫困、家庭结构，把额外负担压到照护者身上。</p>
+        <p class="lang-en">Disaster is not evenly distributed. It follows gender, age, disability, poverty, and family structure into care burdens.</p>
+        <div class="route lang-zh">既有方案：Care Economy / 5R → NPP 升级：照护即基础设施</div>
+        <div class="route lang-en">Existing tool: Care Economy / 5R → NPP: care as infrastructure</div>
+      </div>
+    </div>
+
+    <div class="depth-note reveal">
+      <span class="lang-zh"><strong>诚实标注尺度：</strong>本版只把 <strong>MODULE 01（热主权 / NPP-03）</strong>展开成完整深度模块——机制、最先被推出的人、既有工具接线、三项权利的具体工具、一次完整审计。NPP-02、04–07 目前是 <strong>roadmap</strong>，不是已完成的协议。深度优先于总体性：先把一个做到能进政策与论文，再扩展其余。</span>
+      <span class="lang-en"><strong>An honest scope marker:</strong> this version fully develops only <strong>MODULE 01 (Thermal Sovereignty / NPP-03)</strong> — mechanism, who is pushed out first, existing-tool wiring, concrete instruments for three rights, and one complete audit. NPP-02 and 04–07 are currently a <strong>roadmap</strong>, not finished protocols. Depth before totality: get one module credible enough for policy and peer review, then extend.</span>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="module-heat">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">MODULE 01</span><span class="lang-zh">热主权 · 深度展开<span class="tag deep">deep</span></span><span class="lang-en">THERMAL SOVEREIGNTY · FULLY WORKED<span class="tag deep">deep</span></span></div>
+    <h2 class="node-title reveal lang-zh">把热主权做到底：<em>降温权 · 热停工权 · 热死亡统计权</em></h2>
+    <h2 class="node-title reveal lang-en">Heat, worked all the way down: <em>cooling · stoppage · counting</em></h2>
+    <p class="node-lede reveal lang-zh">热是第一个被展开到底的模块，因为它的三项权利最新、机制最清楚，而且已有一个真实先例证明它不是乌托邦：印度艾哈迈达巴德 2013 年的热行动计划（南亚首个，含为贫民窟提供凉爽屋顶）。印度热浪（见上 CASE 01）是本模块的工作事件——下面把它从"压力"推到"可执行的权利与工具"。</p>
+    <p class="node-lede reveal lang-en">Heat is the first module taken all the way down because its three rights are the most novel, its mechanism the clearest, and there is a real precedent proving it is not utopian: Ahmedabad's 2013 Heat Action Plan (South Asia's first, including cool roofs for slum residents). The India heatwave (CASE 01 above) is this module's working event — below it is pushed from "pressure" into executable rights and instruments.</p>
+
+    <div class="panel reveal">
+      <div class="panel-label">PRECEDENT · 不是从零开始</div>
+      <h3 class="lang-zh">先例已经存在：从一座城市的热行动计划，到一项国家热主权</h3>
+      <h3 class="lang-en">The precedent already exists: from one city's heat plan to a national thermal sovereignty</h3>
+      <p class="lang-zh">艾哈迈达巴德把凉爽屋顶、降温中心、预警与脆弱群体登记接成一套可运行的城市系统。NPP 的工作不是发明它，而是把这种城市级证据升级成国家级权利语言——并补上城市计划通常缺的两块：受热停工的劳动保护、以及把被漏掉的死亡统计回来。</p>
+      <p class="lang-en">Ahmedabad wired cool roofs, cooling centers, early warning, and vulnerable-group registration into a working city system. NPP's job is not to invent it, but to upgrade that city-scale evidence into national rights language — and to add the two pieces city plans usually lack: labor protection for heat stoppage, and counting the deaths that get left out.</p>
+    </div>
+
+    <div class="grid reveal">
+      <div class="card problem-card">
+        <div class="code">RIGHT · COOLING</div>
+        <h4 class="lang-zh">降温权</h4><h4 class="lang-en">Right to cooling</h4>
+        <p class="lang-zh"><strong>保护谁：</strong>无空调或无稳定电力的贫民窟居民、老人、慢病患者、孕产妇、婴幼儿。<br><strong>具体工具：</strong>公共降温中心；凉爽/反射屋顶；遮荫基础设施；热预警期间禁断电规则；可承受电价；租赁住房室内最高温度标准。</p>
+        <p class="lang-en"><strong>Protects:</strong> slum residents without AC or stable power, elders, the chronically ill, pregnant people, infants.<br><strong>Instruments:</strong> public cooling centers; cool/reflective roofs; shade infrastructure; no-disconnection rules during heat alerts; affordable tariffs; maximum indoor-temperature standards for rentals.</p>
+        <div class="route lang-zh">既有方案：WHO HHAP / cool roofs → NPP：降温权</div>
+        <div class="route lang-en">From: WHO HHAP / cool roofs → NPP: right to cooling</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">RIGHT · STOPPAGE</div>
+        <h4 class="lang-zh">热停工权</h4><h4 class="lang-en">Heat stoppage right</h4>
+        <p class="lang-zh"><strong>保护谁：</strong>户外、非正规、建筑与农业劳动者——他们用身体替国家承热。<br><strong>具体工具：</strong>以 WBGT/湿球温度为阈值的强制停工线；带薪休息与补水；高温时段调整；停工期间的工资保护，让"停工"不等于"挨饿"。<strong>关键：停工阈值与工人共同设定，而非自上而下强加。</strong></p>
+        <p class="lang-en"><strong>Protects:</strong> outdoor, informal, construction, and agricultural workers who absorb heat with their bodies for the state.<br><strong>Instruments:</strong> WBGT/wet-bulb-indexed mandatory stoppage thresholds; paid rest and hydration; schedule shifts; wage protection during stoppage, so "stop work" never means "go hungry." <strong>Crucial: thresholds set with workers, not imposed top-down.</strong></p>
+        <div class="route lang-zh">既有方案：ILO 热压力阈值 → NPP：热停工权</div>
+        <div class="route lang-en">From: ILO heat-stress thresholds → NPP: stoppage right</div>
+      </div>
+      <div class="card problem-card">
+        <div class="code">RIGHT · COUNTING</div>
+        <h4 class="lang-zh">热死亡统计权</h4><h4 class="lang-en">Heat mortality counting</h4>
+        <p class="lang-zh"><strong>保护谁：</strong>被漏掉的人——间接死亡、无身份者、无家者、死因被记成"心脏病"而非"热"的人。<br><strong>具体工具：</strong>从"直接死因证明"转向超额死亡方法学；公开的热死亡登记；可归因死亡建模。因为只数直接热射病，会把真实死亡数压低一个数量级。</p>
+        <p class="lang-en"><strong>Protects:</strong> the omitted — indirect deaths, the undocumented, the unhoused, those whose cause is recorded as "cardiac" rather than "heat."<br><strong>Instruments:</strong> shift from direct-cause certificates to excess-mortality methodology; a public heat-death registry; attributable-death modeling. Counting only direct heatstroke undercounts the real toll by an order of magnitude.</p>
+        <div class="route lang-zh">既有方案：直接死因证明 → NPP：统计被遗漏者</div>
+        <div class="route lang-en">From: direct-cause certificates → NPP: count the omitted</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:54px 0 4px">WORKED AUDIT · 一次完整审计（严重热浪）</h3>
+    <div class="case-template reveal">
+      <div class="case-row">
+        <div class="k">01 · Natural Pressure</div>
+        <div class="v lang-zh">热穹顶 + 季风空窗叠加，湿球温度逼近身体散热极限。</div>
+        <div class="v lang-en">A heat dome plus monsoon gap; wet-bulb temperatures near the body's limit of heat dissipation.</div>
+      </div>
+      <div class="case-row">
+        <div class="k">02 · Social Fracture</div>
+        <div class="v lang-zh">非正规劳动、贫民窟住房、阶级——谁有空调、谁有稳定电力。</div>
+        <div class="v lang-en">Informal labor, slum housing, class — who has AC and who has stable power.</div>
+      </div>
+      <div class="case-row">
+        <div class="k">03 · Infrastructure Break</div>
+        <div class="v lang-zh">电网在冷却需求高峰崩溃；供水紧张；医院过载；无降温中心。</div>
+        <div class="v lang-en">The grid fails at peak cooling demand; water tightens; hospitals overload; no cooling centers.</div>
+      </div>
+      <div class="case-row">
+        <div class="k">04 · First Pushed Out</div>
+        <div class="v lang-zh">户外劳动者、老人、无家者、无电力的贫民窟家庭最先被推出。</div>
+        <div class="v lang-en">Outdoor workers, elders, unhoused people, and slum households without power are pushed out first.</div>
+      </div>
+      <div class="case-row">
+        <div class="k">05 · Naming Failure</div>
+        <div class="v lang-zh">被命名为"天气事件"或"个人没躲好"，而不是国家热主权失效。</div>
+        <div class="v lang-en">Named a "weather event" or "people failed to shelter," not a failure of national thermal sovereignty.</div>
+      </div>
+      <div class="case-row">
+        <div class="k">06 · Policy Language</div>
+        <div class="v lang-zh">生成降温权、热停工权、热死亡统计权——把痛苦翻译成可执行的义务。</div>
+        <div class="v lang-en">Generate cooling, stoppage, and counting rights — translating suffering into executable duties.</div>
+      </div>
+      <div class="case-row">
+        <div class="k">07 · Agency / Consent</div>
+        <div class="v lang-zh">停工阈值、降温中心选址、登记方式都与受影响者共同决定，不是替他们决定。</div>
+        <div class="v lang-en">Stoppage thresholds, cooling-center siting, and registration are decided with affected people, not for them.</div>
+      </div>
+    </div>
+
+    <div class="panel gold reveal">
+      <div class="panel-label">COUNTING THE OMITTED · 统计被遗漏者</div>
+      <h3 class="lang-zh">一个热浪的真实死亡数，藏在没被记成"热"的死亡里</h3>
+      <h3 class="lang-en">A heatwave's true death toll hides in the deaths not recorded as "heat"</h3>
+      <p class="lang-zh">官方直接热死亡数几乎总是远低于超额死亡。NPP 把"统计被遗漏者"当作权利而非技术细节：不能只数热射病，必须计入超额死亡、间接死亡、失踪者、无家者与无身份者。一个不愿如实计数的国家，是在用统计方法复制安放失败本身——看不见的人，被第二次推出世界。</p>
+      <p class="lang-en">Official direct heat deaths almost always fall far below excess mortality. NPP treats counting the omitted as a right, not a technicality: not only heatstroke, but excess deaths, indirect deaths, the missing, the unhoused, and the undocumented. A state unwilling to count honestly reproduces the placement failure through its statistics — the invisible are pushed out of the world a second time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="solutions">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">02</span><span class="lang-zh">既有方案接线 · 世界已有工具，但缺总协议</span><span class="lang-en">EXISTING SOLUTIONS WIRING · MANY TOOLS, NO TOTAL PROTOCOL</span></div>
+    <h2 class="node-title reveal lang-zh">NPP 不是否定已有方案，而是把它们<em>重新接线</em></h2>
+    <h2 class="node-title reveal lang-en">NPP does not reject existing solutions; it <em>rewires them</em></h2>
+    <p class="node-lede reveal lang-zh">世界已有很多工具：难民 durable solutions、IPC 粮食分级、WFP 预期行动、WHO 热健康行动计划、SDG 6、水资源治理、WHO 空气质量指南、和平建设、照护经济。但它们分散在不同部门。NPP 的工作是把它们统一到“国家是否把人重新安放”的问题上。</p>
+    <p class="node-lede reveal lang-en">The world already has many tools: durable solutions, IPC food classification, WFP anticipatory action, WHO heat-health action plans, SDG 6, water governance, WHO air guidelines, peacebuilding, care economy. They are scattered across sectors. NPP rewires them around one question: can the state re-place people?</p>
+
+    <div class="ledger reveal">
+      <div class="row header"><div>Problem</div><div>Existing Solution</div><div>NPP Naming</div><div>Protocol Upgrade</div></div>
+      <div class="row"><div><strong>失家 / displacement</strong></div><div>Durable solutions: return, local integration, resettlement.</div><div>失家化 / De-placement</div><div>不只问人去了哪里，而问他是否重新拥有身份、住房、工作、学校、医疗、关系和未来。</div></div>
+      <div class="row"><div><strong>饥饿 / hunger</strong></div><div>IPC, famine early warning, WFP anticipatory action, social protection.</div><div>食物安放失败</div><div>建立 Food-to-Body Pathway Audit：生产、价格、运输、分配、营养、政治六段审计。</div></div>
+      <div class="row"><div><strong>热浪 / heat</strong></div><div>WHO HHAP, cool roofs, cooling centers, ILO heat stress work.</div><div>热主权失效</div><div>建立降温权、饮水权、热停工权、电力冷却冗余、热死亡统计权。</div></div>
+      <div class="row"><div><strong>水 / water</strong></div><div>SDG 6, IWRM, leakage reduction, reuse, desalination, groundwater governance.</div><div>水安放失败</div><div>把水从资源管理升级成生命优先分配：饮水、医院、学校、老人儿童、灾区优先。</div></div>
+      <div class="row"><div><strong>空气 / air</strong></div><div>WHO air quality guidelines, airshed management, clean energy transitions.</div><div>呼吸权失效</div><div>不只看平均污染浓度，而审计儿童、工人、贫困社区和城郊的肺部代价。</div></div>
+      <div class="row"><div><strong>冲突 / conflict</strong></div><div>Sustaining peace, inclusive development, IHL civilian protection.</div><div>保护系统崩塌</div><div>定义不可攻击安放节点：医院、学校、水系统、粮食通道、避难所、通讯、身份登记。</div></div>
+      <div class="row"><div><strong>照护 / care</strong></div><div>Care economy, 5R framework, childcare, long-term care, social protection.</div><div>照护安放失败</div><div>把照护从家庭私事升级为国家基础设施：登记、补偿、公共托育/养老、灾难性别安全。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="audit-lab">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">03</span><span class="lang-zh">NPP 案例实验室 · 国家安放审计模板</span><span class="lang-en">NPP CASE LAB · STATE PLACEMENT AUDIT TEMPLATE</span></div>
+    <h2 class="node-title reveal lang-zh">每一个国家问题，都可以被拆成<em>安放断裂路径</em></h2>
+    <h2 class="node-title reveal lang-en">Every national crisis can be decomposed into a <em>placement-break pathway</em></h2>
+    <p class="node-lede reveal lang-zh">NPP 的案例实验室不做道德排行榜。它做机制拆解：自然压力在哪里，社会裂缝在哪里，基础设施哪里断，谁最先被推出安放系统，什么被错误命名，需要生成什么政策语言。</p>
+    <p class="node-lede reveal lang-en">NPP Case Lab does not rank nations morally. It decomposes mechanisms: where is natural pressure, where is social fracture, where does infrastructure break, who is pushed out first, what is misnamed, and what policy language must be generated?</p>
+
+    <div class="case-template reveal">
+      <div class="case-row">
+        <div class="k">01 · Natural Pressure</div>
+        <div class="v lang-zh">自然压力是什么？热、洪水、干旱、空气、水、地震、气旋、海平面、疾病？</div>
+        <div class="v lang-en">What is the natural pressure: heat, flood, drought, air, water, earthquake, cyclone, sea level, disease?</div>
+      </div>
+      <div class="case-row">
+        <div class="k">02 · Social Fracture</div>
+        <div class="v lang-zh">社会裂缝在哪里？阶级、性别、种族/族群、城市/农村、移民、贫民区、残障、年龄？</div>
+        <div class="v lang-en">Where are social fractures: class, gender, ethnicity, urban/rural, migration, informal settlements, disability, age?</div>
+      </div>
+      <div class="case-row">
+        <div class="k">03 · Infrastructure Break</div>
+        <div class="v lang-zh">基础设施哪里断？水、电、医院、交通、住房、通信、粮食供应链、照护系统？</div>
+        <div class="v lang-en">Where does infrastructure break: water, electricity, hospitals, transport, housing, communications, food supply chains, care systems?</div>
+      </div>
+      <div class="case-row">
+        <div class="k">04 · First Pushed Out</div>
+        <div class="v lang-zh">谁最先被推出安放系统？儿童、女性、老人、残障者、户外劳动者、难民、无家者、非正规劳动者？</div>
+        <div class="v lang-en">Who is pushed out first: children, women, elders, disabled people, outdoor workers, refugees, unhoused people, informal workers?</div>
+      </div>
+      <div class="case-row">
+        <div class="k">05 · Naming Failure</div>
+        <div class="v lang-zh">什么被错误命名？是“天气事件”“贫困问题”“治安问题”“自然灾害”，还是国家安放失败？</div>
+        <div class="v lang-en">What is misnamed: “weather event,” “poverty,” “security,” “natural disaster,” or state placement failure?</div>
+      </div>
+      <div class="case-row">
+        <div class="k">06 · Policy Language</div>
+        <div class="v lang-zh">需要生成什么政策语言？降温权、饮水权、避难权、停工权、灾难统计权、照护补偿权、公共空间安放权？</div>
+        <div class="v lang-en">What policy language is needed: cooling rights, water rights, shelter rights, heat stoppage rights, disaster counting rights, care compensation rights, public-space placement rights?</div>
+      </div>
+      <div class="case-row">
+        <div class="k">07 · Agency / Consent</div>
+        <div class="v lang-zh">谁在决定？被安放者是协议的主体还是被摆放的客体？方案是否与受影响者共同设计、可被他们否决？这一步不通过，前六步都会滑向调配。</div>
+        <div class="v lang-en">Who decides? Are the placed subjects of the protocol, or objects being arranged? Are responses co-designed with — and refusable by — affected people? Without this step, the first six slide toward management.</div>
+      </div>
+    </div>
+
+    <div class="panel gold reveal">
+      <div class="panel-label">NPP REPAIR FORMULA</div>
+      <h3 class="lang-zh">修复链：识别失律 → 命名安放失败 → 找到断裂路径 → 保障最低身体条件 → 修复基础设施 → 建立权利语言 → 统计被遗漏者 → 让主体重新获得世界坐标。</h3>
+      <h3 class="lang-en">Repair chain: identify rhythm failure → name placement failure → locate the broken pathway → secure minimum bodily conditions → repair infrastructure → create rights language → count the omitted → let subjects regain coordinates in the world.</h3>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="theory-bridge">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">04</span><span class="lang-zh">理论接线 · NPP 与 HPRP / 自我学 / 节律系统</span><span class="lang-en">THEORY BRIDGE · NPP WITH HPRP / SELF STUDIES / RHYTHM SYSTEM</span></div>
+    <h2 class="node-title reveal lang-zh">NPP 是 HPRP 的<em>国家尺度扩展</em></h2>
+    <h2 class="node-title reveal lang-en">NPP is HPRP's <em>state-scale extension</em></h2>
+    <p class="node-lede reveal lang-zh">HPRP 从一个人的裂缝进入制度；NPP 从一个国家的危机进入承载。两者不是替代关系，而是尺度相变：个体安放、机构安放、国家安放彼此连接。</p>
+    <p class="node-lede reveal lang-en">HPRP enters institutions through one person's fracture; NPP enters capacity through a state's crisis. They are not replacements, but a scale shift: personal placement, institutional placement, national placement.</p>
+
+    <div class="grid reveal">
+      <div class="card">
+        <div class="code">HPRP → NPP</div>
+        <h4 class="lang-zh">从个案到国家</h4><h4 class="lang-en">From case to state</h4>
+        <p class="lang-zh">HPRP 问：这个人为什么没有被安放？NPP 问：这个国家为什么不能安放这些人？</p>
+        <p class="lang-en">HPRP asks: why was this person not placed? NPP asks: why can this state not place these people?</p>
+      </div>
+      <div class="card">
+        <div class="code">RHYTHM SYSTEM</div>
+        <h4 class="lang-zh">从失律到重排</h4><h4 class="lang-en">From rhythm failure to rearrangement</h4>
+        <p class="lang-zh">自然节律、劳动节律、城市节律、水电节律、照护节律必须重新对齐，否则压力全部落回身体。</p>
+        <p class="lang-en">Natural, labor, urban, water-energy, and care rhythms must realign; otherwise pressure falls back onto bodies.</p>
+      </div>
+      <div class="card">
+        <div class="code">NAMING / PRESSURE / SLIDING / PHASE</div>
+        <h4 class="lang-zh">四行为分析法</h4><h4 class="lang-en">Four-behavior analysis</h4>
+        <p class="lang-zh">命名灾难的真实结构；加压到国家合法性；让资源滑义为安放节点；把部门工具相变成公共协议。</p>
+        <p class="lang-en">Name the crisis structure; press it to state legitimacy; let resources slide into placement nodes; phase-change tools into public protocol.</p>
+      </div>
+      <div class="card">
+        <div class="code">PLACEMENT ETHICS</div>
+        <h4 class="lang-zh">国家安放伦理</h4><h4 class="lang-en">National placement ethics</h4>
+        <p class="lang-zh">国家不能只管理人口，也不能只统计受害者。它必须让人重新拥有可生活的世界坐标——而且要承认人是主体。</p>
+        <p class="lang-en">The state must not merely manage populations or count victims. It must restore livable coordinates — and recognize people as subjects.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:54px 0 6px">METHOD TRANSLATION · 源场方法词 ↔ 政策可读译法</h3>
+    <p class="node-lede reveal lang-zh" style="margin-bottom:24px">四行为分析法是这套系统的内部方法词。对外部政策与学术读者，每个词都有一个不依赖私有术语的译法——左边是源场语言，右边是政策语言，两边指同一个动作。</p>
+    <p class="node-lede reveal lang-en" style="margin-bottom:24px">The four-behavior method is this system's internal vocabulary. For external policy and academic readers, each term has a translation that needs none of the private jargon — source-field language on the left, policy language on the right, both naming the same move.</p>
+    <div class="reveal" style="border-top:1px solid var(--line)">
+      <div class="trans-row">
+        <div class="term">命名<span class="en">Name</span></div>
+        <div class="gloss lang-zh">把灾难的真实结构说出来：戳穿"天气事件""治安问题""自然灾害"这类误名。</div>
+        <div class="gloss lang-en">Name the real structure: puncture misnomers like "weather event," "security problem," or "natural disaster."</div>
+      </div>
+      <div class="trans-row">
+        <div class="term">加压<span class="en">Pressure-test</span></div>
+        <div class="gloss lang-zh">把这个命名压到一个问题上："国家有没有尽到接住身体的义务？"</div>
+        <div class="gloss lang-en">Pressure-test the naming against one question: did the state meet its duty to hold bodies?</div>
+      </div>
+      <div class="trans-row">
+        <div class="term">滑义<span class="en">Reframe</span></div>
+        <div class="gloss lang-zh">把对象从"资源 / 灾害"移成"安放节点 / 权利"——水不再只是资源，而是身体安放的介质。</div>
+        <div class="gloss lang-en">Reframe the object from "resource / hazard" to "placement node / right" — water is not a resource but a medium of bodily placement.</div>
+      </div>
+      <div class="trans-row">
+        <div class="term">相变<span class="en">Restructure</span></div>
+        <div class="gloss lang-zh">把分散的部门工具相变为一套协调协议与政策语言，让国家从响应危机转向重建承载力。</div>
+        <div class="gloss lang-en">Phase-change scattered sectoral tools into one coordinated protocol and policy language, moving the state from crisis response to capacity reconstruction.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="policy-rights">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">05</span><span class="lang-zh">政策语言生成器 · 从痛苦到权利</span><span class="lang-en">POLICY LANGUAGE GENERATOR · FROM SUFFERING TO RIGHTS</span></div>
+    <h2 class="node-title reveal lang-zh">NPP 把“受苦”翻译成<em>可执行的公共语言</em></h2>
+    <h2 class="node-title reveal lang-en">NPP translates suffering into <em>executable public language</em></h2>
+    <p class="node-lede reveal lang-zh">一个问题只有被命名为权利、义务、节点、路径和责任，才可能进入制度。NPP 的政策语言不是装饰，而是把身体重新带回国家设计。</p>
+    <p class="node-lede reveal lang-en">A problem can enter institutions only when named as rights, duties, nodes, pathways, and responsibility. NPP policy language returns bodies to state design.</p>
+
+    <div class="grid reveal">
+      <div class="card"><div class="code">RIGHT 01</div><h4 class="lang-zh">降温权</h4><h4 class="lang-en">Right to Cooling</h4><p class="lang-zh">高温时代，公共冷却、树荫、降温中心、可承受电价和室内热防护不再是舒适问题，而是生命维持。</p><p class="lang-en">Cooling, shade, cooling centers, affordable electricity, and indoor heat protection become life support.</p></div>
+      <div class="card"><div class="code">RIGHT 02</div><h4 class="lang-zh">饮水权</h4><h4 class="lang-en">Right to Water</h4><p class="lang-zh">灾难中饮水、医院、学校、老人儿童、贫困社区必须优先于高耗水经济项目。</p><p class="lang-en">During crises, drinking water, hospitals, schools, elders, children, and poor communities must precede high-water economic projects.</p></div>
+      <div class="card"><div class="code">RIGHT 03</div><h4 class="lang-zh">热停工权</h4><h4 class="lang-en">Heat Stoppage Right</h4><p class="lang-zh">超过阈值时，户外劳动应调整时段、强制休息、补水、降温和补偿。</p><p class="lang-en">Above thresholds, outdoor work requires schedule shifts, rest, hydration, cooling, and compensation.</p></div>
+      <div class="card"><div class="code">RIGHT 04</div><h4 class="lang-zh">灾难统计权</h4><h4 class="lang-en">Disaster Counting Right</h4><p class="lang-zh">不能只统计直接死亡，必须统计超额死亡、间接死亡、失踪者、无家者、没有身份证明的人。</p><p class="lang-en">Not only direct deaths: count excess deaths, indirect deaths, missing people, unhoused people, and undocumented persons.</p></div>
+      <div class="card"><div class="code">RIGHT 05</div><h4 class="lang-zh">照护补偿权</h4><h4 class="lang-en">Care Compensation Right</h4><p class="lang-zh">灾难把照护劳动压回家庭时，国家必须提供托育、养老、残障支持、现金补贴和安全空间。</p><p class="lang-en">When disasters push care back into families, states must provide childcare, elder care, disability support, cash support, and safe spaces.</p></div>
+      <div class="card"><div class="code">RIGHT 06</div><h4 class="lang-zh">返回路径权</h4><h4 class="lang-en">Right to Return Pathways</h4><p class="lang-zh">失家、失业、灾后迁移、疾病、身份断裂之后，人必须拥有返回公共生活的可读路径。</p><p class="lang-en">After displacement, unemployment, migration, illness, or identity rupture, people need readable paths back to public life.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="sources">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">06</span><span class="lang-zh">学术与政策来源 · NPP 外部证据底座</span><span class="lang-en">ACADEMIC & POLICY SOURCES · EVIDENCE BASE</span></div>
+    <h2 class="node-title reveal lang-zh">NPP 把分散研究接成<em>国家安放证据链</em></h2>
+    <h2 class="node-title reveal lang-en">NPP connects scattered research into a <em>national placement evidence chain</em></h2>
+    <p class="node-lede reveal lang-zh">以下来源不是装饰引用，而是 NPP 每个模块的外部接口：位移、粮食、热健康、劳动热压力、水、空气、和平建设、照护经济。</p>
+    <p class="node-lede reveal lang-en">These are not decorative citations; they are the external interfaces of each NPP module: displacement, food, heat health, labor heat stress, water, air, peacebuilding, and care economy.</p>
+
+    <div class="ledger reveal">
+      <div class="source-row">
+        <div class="source-name">IDMC · GRID 2025 (end-2024 data)</div>
+        <div class="source-use lang-zh">支撑 NPP-01：失家化、内部流离失所、灾害/冲突迁移。</div>
+        <div class="source-use lang-en">Supports NPP-01: de-placement, internal displacement, conflict/disaster movement.</div>
+        <div class="source-link"><a href="https://www.internal-displacement.org/global-report/" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">Global Report on Food Crises / WFP</div>
+        <div class="source-use lang-zh">支撑 NPP-02：急性粮食不安全、饥荒、食物到身体路径。</div>
+        <div class="source-use lang-en">Supports NPP-02: acute food insecurity, famine, food-to-body pathway.</div>
+        <div class="source-link"><a href="https://www.wfp.org/news/acute-food-insecurity-and-malnutrition-remain-alarmingly-high-crises-deepen-un-eu-and-partners" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">WHO · Heat–Health Action Plans</div>
+        <div class="source-use lang-zh">支撑 NPP-03：热健康行动计划、预警、脆弱群体、医疗与城市降温。</div>
+        <div class="source-use lang-en">Supports NPP-03: heat-health planning, warnings, vulnerable groups, health systems and urban cooling.</div>
+        <div class="source-link"><a href="https://www.who.int/europe/activities/planning-heat-health-action" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">ILO · Working on a Warmer Planet</div>
+        <div class="source-use lang-zh">支撑热劳动保护：热压力、劳动时间损失、decent work。</div>
+        <div class="source-use lang-en">Supports heat labor protection: heat stress, working-hour losses, decent work.</div>
+        <div class="source-link"><a href="https://www.ilo.org/publications/major-publications/working-warmer-planet-effect-heat-stress-productivity-and-decent-work" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">WRI Aqueduct · Water Stress</div>
+        <div class="source-use lang-zh">支撑 NPP-04：极高水压力、用水超过 80% 可再生水供给、缺水风险。</div>
+        <div class="source-use lang-en">Supports NPP-04: extremely high water stress and water supply risk.</div>
+        <div class="source-link"><a href="https://www.wri.org/insights/highest-water-stressed-countries" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">WHO · Ambient Outdoor Air Pollution</div>
+        <div class="source-use lang-zh">支撑 NPP-05：空气污染、早死、呼吸权与暴露不平等。</div>
+        <div class="source-use lang-en">Supports NPP-05: air pollution, premature deaths, breathing rights and exposure inequality.</div>
+        <div class="source-link"><a href="https://www.who.int/news-room/fact-sheets/detail/ambient-%28outdoor%29-air-quality-and-health" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">UN / World Bank · Pathways for Peace</div>
+        <div class="source-use lang-zh">支撑 NPP-06：冲突预防、排斥、不平等、和平建设与公共安放节点。</div>
+        <div class="source-use lang-en">Supports NPP-06: conflict prevention, exclusion, inequality, peacebuilding and public placement nodes.</div>
+        <div class="source-link"><a href="https://www.worldbank.org/en/topic/fragilityconflictviolence/publication/pathways-for-peace-inclusive-approaches-to-preventing-violent-conflict" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+      <div class="source-row">
+        <div class="source-name">UN Women / ILO · Care Economy 5R</div>
+        <div class="source-use lang-zh">支撑 NPP-07：承认、减少、再分配、回报、代表照护劳动。</div>
+        <div class="source-use lang-en">Supports NPP-07: recognize, reduce, redistribute, reward, and represent care work.</div>
+        <div class="source-link"><a href="https://www.unwomen.org/sites/default/files/2023-01/hlp-wee-working-group-paper-driver-3-en.pdf" target="_blank" rel="noopener">SOURCE</a></div>
+      </div>
+    </div>
+
+    <div class="depth-note reveal">
+      <span class="lang-zh"><strong>数字锁版本：</strong>每个数字都绑定到具体报告版本与年份（83.4M = IDMC GRID 2025，end-2024；266M = GRFC 2026，2025；ILO 热损 = Working on a Warmer Planet，预测 2030；99% = WHO 2022）。每出新版应更新并重新标注。同时遵循"统计被遗漏者"原则：超额死亡、间接死亡、失踪者、无身份者必须计入，否则承载审计本身会用统计方法复制安放失败。</span>
+      <span class="lang-en"><strong>Figures locked to editions:</strong> each number is bound to a specific report and year (83.4M = IDMC GRID 2025, end-2024; 266M = GRFC 2026, 2025; ILO heat loss = Working on a Warmer Planet, projected 2030; 99% = WHO 2022). Update and re-label on each new edition. The counting-the-omitted principle holds throughout: excess deaths, indirect deaths, the missing, and the undocumented must be counted, or the capacity audit reproduces placement failure through its own statistics.</span>
+    </div>
+  </div>
+</section>
+
+<section class="node" id="changelog">
+  <div class="wrap">
+    <div class="node-marker reveal"><span class="num">V0.2</span><span class="lang-zh">本版改动 · CHANGELOG</span><span class="lang-en">CHANGELOG · WHAT CHANGED IN V0.2</span></div>
+    <h2 class="node-title reveal lang-zh">从 V0.1 到 V0.2：<em>堵脆弱点，做深一个，锁住数字</em></h2>
+    <h2 class="node-title reveal lang-en">V0.1 → V0.2: <em>close the gaps, go deep on one, lock the numbers</em></h2>
+    <div class="changelog reveal">
+      <div class="cl-row">
+        <div class="n">01</div>
+        <div class="lang-zh"><strong>前置定义锁。</strong>第一页加了"安放 = 保护，不 = 调配"：把被安放者的能动性、同意与尊严放到施动框架最前面，堵掉"国家安放"滑向人口管理/强制迁置的暗面。审计法也加了第 7 步"能动性 / 同意"。</div>
+        <div class="lang-en"><strong>A front-loaded definition lock.</strong> Page one now states "placement = protection, not management": the agency, consent, and dignity of the placed come before the agent-of-placement frame, blocking the slide toward population management / forced relocation. The audit method gains a 7th step, "Agency / Consent."</div>
+      </div>
+      <div class="cl-row">
+        <div class="n">02</div>
+        <div class="lang-zh"><strong>透镜，不是等式。</strong>明确 NPP 不主张七大危机有同一成因——围城饥荒 ≠ 基础设施滞后的热浪。「安放」统一的是问题，不是原因。</div>
+        <div class="lang-en"><strong>A lens, not an equation.</strong> Made explicit that NPP does not claim the seven crises share one cause — siege famine ≠ infrastructure-lag heat. "Placement" unifies the question, not the causes.</div>
+      </div>
+      <div class="cl-row">
+        <div class="n">03</div>
+        <div class="lang-zh"><strong>做深一个模块。</strong>把热主权（NPP-03）展开到底：三项权利的具体工具、一次完整审计、统计被遗漏者的方法、艾哈迈达巴德先例。其余六个模块诚实标注为 roadmap。</div>
+        <div class="lang-en"><strong>One module taken deep.</strong> Thermal sovereignty (NPP-03) fully worked: concrete instruments for three rights, a complete audit, counting-the-omitted methodology, the Ahmedabad precedent. The other six are honestly marked as roadmap.</div>
+      </div>
+      <div class="cl-row">
+        <div class="n">04</div>
+        <div class="lang-zh"><strong>术语翻译 + 数字锁版本。</strong>四行为法（命名/加压/滑义/相变）配上不依赖私有术语的政策译法。流离失所数据更正为 83.4M（IDMC GRID 2025，end-2024），全部数字绑定到具体报告版本与年份。</div>
+        <div class="lang-en"><strong>Translation + dated figures.</strong> The four-behavior method now has a policy translation needing no private jargon. The displacement figure is corrected to 83.4M (IDMC GRID 2025, end-2024), and every number is bound to its report edition and year.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="frequency lang-zh">“国家不是先由 GDP 证明的，国家是先由它如何安放身体证明的。”</div>
+  <div class="frequency lang-en">“A state is not first proven by GDP. It is first proven by how it places bodies.”</div>
+  <div class="sig">
+    NPP · NATIONAL PLACEMENT PROTOCOL · <span class="accent">国家安放协议</span><br/>
+    V0.2 · STATE-SCALE PLACEMENT AUDIT · HPRP EXTENSION · <span class="mint">NEW WORLD PUBLIC ACTION NODE</span><br/>
+    CASE · PRESSURE · RHYTHM FAILURE · PLACEMENT BREAK · EXISTING TOOLS · PROTOCOL UPGRADE · POLICY LANGUAGE · SYSTEMIC CHANGE · <span class="accent">427Hz</span><br/>
+    Wei Jueran · 魏珏然 · Mellow Wei · <span class="mint">xingyeLing7Ai</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('starfield');
+  const ctx=c.getContext('2d');
+  let w,h,stars=[];
+  const N=145;
+  function resize(){
+    w=c.width=window.innerWidth*devicePixelRatio;
+    h=c.height=window.innerHeight*devicePixelRatio;
+    c.style.width=window.innerWidth+'px';
+    c.style.height=window.innerHeight+'px';
+  }
+  function init(){
+    stars=[];
+    const colors=['#7eddc8','#b4a5e8','#e8c97a','#f0a5c9','#ffffff','#ec5a6e'];
+    for(let i=0;i<N;i++){
+      stars.push({
+        x:Math.random()*w,
+        y:Math.random()*h,
+        r:Math.random()*1.35+0.18,
+        a:Math.random()*0.55+0.16,
+        s:Math.random()*0.36+0.04,
+        phase:Math.random()*Math.PI*2,
+        color:colors[Math.floor(Math.random()*colors.length)]
+      });
+    }
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      const tw=.52+.48*Math.sin(t*.00075+s.phase);
+      ctx.globalAlpha=s.a*tw;
+      ctx.fillStyle=s.color;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);
+      ctx.fill();
+      s.y+=s.s*devicePixelRatio;
+      if(s.y>h){s.y=0;s.x=Math.random()*w;}
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{resize();init();});
+  resize();init();requestAnimationFrame(draw);
+})();
+(function(){
+  const body=document.body;
+  const toggle=document.getElementById('langToggle');
+  const btnZh=toggle.querySelector('.lang-btn-zh');
+  const btnEn=toggle.querySelector('.lang-btn-en');
+  function applyLang(lang){
+    body.setAttribute('data-view',lang);
+    document.documentElement.setAttribute('lang',lang==='zh'?'zh':'en');
+    btnZh.classList.toggle('active',lang==='zh');
+    btnEn.classList.toggle('active',lang==='en');
+    const url=new URL(window.location.href);
+    url.searchParams.set('view',lang);
+    window.history.replaceState({},'',url);
+  }
+  const params=new URLSearchParams(window.location.search);
+  applyLang(params.get('view')==='en'?'en':'zh');
+  toggle.addEventListener('click',()=>{
+    applyLang(body.getAttribute('data-view')==='zh'?'en':'zh');
+  });
+})();
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
